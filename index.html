@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>নিজেকে জানো: বাংলায় Personality Test</title>
+<meta name="description" content="৬০টি প্রশ্নে জেনে নিন আপনার পার্সোনালিটি টাইপ: শক্তি, দুর্বলতা, ক্যারিয়ার, সম্পর্ক।">
+<meta property="og:title" content="নিজেকে জানো: বাংলায় পার্সোনালিটি টেস্ট">
+<meta property="og:description" content="আপনি কেন এমন? জেনে নিন আপনার Personality Type: শক্তি, দুর্বলতা, ক্যারিয়ার, সম্পর্ক।">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shahriar799.github.io/nijeke-jano/">
+<meta property="og:image" content="https://shahriar799.github.io/nijeke-jano/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/kalpurush.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#/">নিজেকে জানো</a>
+    <nav class="nav" aria-label="প্রধান">
+      <a href="#/" data-r="home">Home</a>
+      <a href="#/test" data-r="test">Personality Test</a>
+      <a href="#/types" data-r="types">Personality Types</a>
+      <a href="#/result" data-r="result">My Result</a>
+    </nav>
+  </div>
+</header>
+<main id="app">
+  <noscript><div class="wrap view"><h1>নিজেকে জানো</h1><p>পরীক্ষাটি চালাতে ব্রাউজারে JavaScript চালু করুন।</p></div></noscript>
+</main>
+<footer>
+  <div class="wrap">
+    <p>এই পরীক্ষা নিজেকে বোঝার একটা আয়না, মনোবৈজ্ঞানিক রোগনির্ণয় বা চাকরি বাছাইয়ের মাপকাঠি না। বিখ্যাত ব্যক্তি ও চরিত্রদের টাইপ প্রচলিত ধারণা মাত্র।</p>
+  </div>
+</footer>
+<dialog id="pay" aria-labelledby="pay-h">
+  <h2 id="pay-h">পুরো রিপোর্ট খুলুন, মাত্র ৳৯</h2>
+  <p class="muted">একটা চায়ের দামের চেয়েও কম।</p>
+  <ol>
+    <li>বিকাশ অ্যাপে <b>Send Money</b> করুন: <b class="code">01XXXXXXXXX</b></li>
+    <li>পরিমাণ: <b>৳৯</b></li>
+    <li>পেমেন্টের পর পাওয়া Transaction ID (TrxID) নিচে দিন</li>
+  </ol>
+  <form id="pay-form" novalidate>
+    <label for="trx">TrxID</label>
+    <input id="trx" name="trx" autocomplete="off" placeholder="যেমন: 9KD7XXXXXX">
+    <p class="err" id="pay-err" role="alert"></p>
+    <div class="row">
+      <button class="btn primary" type="submit">রিপোর্ট খুলুন</button>
+      <button class="btn" type="button" id="pay-close">পরে</button>
+    </div>
+  </form>
+  <p class="demo">ডেমো সংস্করণ: যেকোনো ৮ থেকে ১০ অক্ষরের কোড দিলেই খুলবে। আসল সাইটে পেমেন্ট যাচাই হবে।</p>
+</dialog>
+<script src="js/questions.js?v=7"></script>
+<script src="js/types.js?v=7"></script>
+<script src="js/types-nt.js?v=7"></script>
+<script src="js/types-nf.js?v=7"></script>
+<script src="js/types-sj.js?v=7"></script>
+<script src="js/types-sp.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
+</body>
+</html>
