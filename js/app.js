@@ -1,5 +1,5 @@
 (function () {
-  const PER_PAGE = 6;
+  const PER_PAGE = 7;
   const Q = window.QUESTIONS, T = window.TYPES, G = window.GROUPS, L = window.LETTERS, FULL = window.FULL, DETAIL = window.DETAIL, SECTIONS = window.SECTIONS;
   const PAGES = Math.ceil(Q.length / PER_PAGE);
   const app = document.getElementById("app");
@@ -48,11 +48,11 @@
         qs.map(q => {
           const v = ans[q.id];
           return '<div class="q' + (v !== undefined ? " done" : "") + '" id="q-' + q.id + '"><p id="t-' + q.id + '">' + esc(q.t) + '</p>' +
-            '<div class="dim-lbls" aria-hidden="true"><span class="a">একমত</span><span class="d">একমত নই</span></div>' +
-            '<div class="scale" role="radiogroup" aria-labelledby="t-' + q.id + '"><span class="end a" aria-hidden="true">একমত</span>' +
-            [[3, "a s3", "পুরোপুরি একমত"], [2, "a s2", "একমত"], [1, "a s1", "কিছুটা একমত"], [0, "", "নিরপেক্ষ"], [-1, "d s1", "কিছুটা অমত"], [-2, "d s2", "অমত"], [-3, "d s3", "পুরোপুরি অমত"]]
+            '<div class="dim-lbls" aria-hidden="true"><span class="d">একমত নই</span><span class="a">একমত</span></div>' +
+            '<div class="scale" role="radiogroup" aria-labelledby="t-' + q.id + '"><span class="end d" aria-hidden="true">একমত নই</span>' +
+            [[3, "a s3", "পুরোপুরি একমত"], [2, "a s2", "একমত"], [1, "a s1", "কিছুটা একমত"], [0, "", "নিরপেক্ষ"], [-1, "d s1", "কিছুটা অমত"], [-2, "d s2", "অমত"], [-3, "d s3", "পুরোপুরি অমত"]].slice().reverse()
               .map(o => '<button type="button" role="radio" class="dot ' + o[1] + '" data-q="' + q.id + '" data-v="' + o[0] + '" aria-checked="' + (v === o[0]) + '" aria-label="' + o[2] + '"></button>').join("") +
-            '<span class="end d" aria-hidden="true">একমত নই</span></div></div>';
+            '<span class="end a" aria-hidden="true">একমত</span></div></div>';
         }).join("") +
         '<p class="err" id="err" role="alert"></p>' +
         '<div class="test-nav">' + (page > 0 ? '<button class="btn" type="button" id="prev">আগের ধাপ</button>' : '<span></span>') +
@@ -118,7 +118,7 @@
     const flip = { E: "I", I: "E", S: "N", N: "S", T: "F", F: "T", J: "P", P: "J" };
     const close = dims.slice(0, 4).map((x, i) => [x, i]).filter(o => Math.abs(r.pct[o[0][0]] - 50) <= 5);
     const alts = close.map(o => { const c = r.code.split(""); c[o[1]] = flip[c[o[1]]]; return c.join(""); });
-    const how = '<section class="block how"><h2>আপনার টাইপ কীভাবে ঠিক হলো</h2><div class="prose"><p>প্রতিটা মাত্রায় ১২টি বাক্যে আপনার উত্তর যোগ করে দেখা হয়েছে আপনি কোন দিকে বেশি ঝুঁকেছেন। যে দিকে ৫০ শতাংশের বেশি, সেই অক্ষরটা আপনার টাইপে এসেছে। শতাংশটা কোনো নম্বর বা যোগ্যতার মাপ না; এটা শুধু দেখায় এই প্রশ্নগুলোতে আপনার উত্তর কোন দিকে কতটা হেলেছে।</p>' +
+    const how = '<section class="block how"><h2>আপনার টাইপ কীভাবে ঠিক হলো</h2><div class="prose"><p>প্রতিটা মাত্রায় ১৪টি বাক্যে আপনার উত্তর যোগ করে দেখা হয়েছে আপনি কোন দিকে বেশি ঝুঁকেছেন। যে দিকে ৫০ শতাংশের বেশি, সেই অক্ষরটা আপনার টাইপে এসেছে। শতাংশটা কোনো নম্বর বা যোগ্যতার মাপ না; এটা শুধু দেখায় এই প্রশ্নগুলোতে আপনার উত্তর কোন দিকে কতটা হেলেছে।</p>' +
       (close.length ? '<p><b>খেয়াল করুন:</b> ' + close.map(o => o[0][0].split("").join("/")).join(", ") + ' মাত্রায় আপনার স্কোর প্রায় সমান। এমন হলে কাছের টাইপও আপনাকে বর্ণনা করতে পারে: ' + alts.map(c => '<a href="#/type/' + c + '">' + T[c].name + ' (' + c + ')</a>').join(", ") + '। দুটোর বর্ণনা পড়ে দেখুন কোনটা বেশি মেলে।</p>' : '<p>কোনো মাত্রায় আপনার স্কোর মাঝামাঝি না, তাই এই টাইপটা আপনার উত্তরের তুলনামূলক স্পষ্ট প্রতিফলন। তবু এটা একটা ইঙ্গিত, শেষ কথা না।</p>') +
       '</div></section>';
 
@@ -152,7 +152,7 @@
     document.getElementById("card").addEventListener("click", () => shareCard(r, t));
     document.getElementById("fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl);
     const cap = document.getElementById("cap");
-    cap.value = "আমি একজন " + t.name + " (" + r.code + ")। " + t.tag + "\n\nতুমি কোন টাইপ? মাত্র ৪৮টি প্রশ্ন, পুরোটা ফ্রি, বাংলায়:\n" + shareUrl;
+    cap.value = "আমি একজন " + t.name + " (" + r.code + ")। " + t.tag + "\n\nতুমি কোন টাইপ? মাত্র ৫৬টি প্রশ্ন, পুরোটা ফ্রি, বাংলায়:\n" + shareUrl;
     const copyCap = () => { const done = () => { document.getElementById("cap-note").textContent = "ক্যাপশন কপি হয়েছে। Facebook-এর লেখার ঘরে Paste করুন।"; }; if (navigator.clipboard) navigator.clipboard.writeText(cap.value).then(done, () => {}); else { cap.select(); try { document.execCommand("copy"); done(); } catch (e) {} } };
     document.getElementById("fb").addEventListener("click", copyCap);
     document.getElementById("copy").addEventListener("click", e => {
@@ -226,7 +226,7 @@
       '<div class="type-body"><nav class="explore" aria-label="এই প্রোফাইলের অংশ"><h2>Explore This Type</h2>' +
       PSECT.map(x => '<a href="#sec-' + x[0] + '" data-jump="sec-' + x[0] + '">' + x[1] + '</a>').join("") + '</nav>' +
       '<article class="type-article">' + PSECT.map(x => '<section class="profile-section" id="sec-' + x[0] + '"><h2>' + x[1] + '</h2><p class="sub-bn">' + x[2] + '</p>' + profileBody(code, x[0]) + '</section>').join("") +
-      '<section class="hook"><h2>আপনি কি ' + t.name + '?</h2><p>৪৮টি ছোট প্রশ্নের উত্তর দিয়ে দেখুন আপনার ঝোঁক কোন দিকে, আর কোথায় আপনি মাঝামাঝি।</p><a class="btn primary" href="#/test">Personality Test শুরু করুন</a></section></article></div></div>';
+      '<section class="hook"><h2>আপনি কি ' + t.name + '?</h2><p>৫৬টি ছোট প্রশ্নের উত্তর দিয়ে দেখুন আপনার ঝোঁক কোন দিকে, আর কোথায় আপনি মাঝামাঝি।</p><a class="btn primary" href="#/test">Personality Test শুরু করুন</a></section></article></div></div>';
     const links = app.querySelectorAll(".explore [data-jump]");
     links.forEach(l => l.addEventListener("click", e => { e.preventDefault(); document.getElementById(l.dataset.jump).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }));
     if ("IntersectionObserver" in window) {

@@ -113,8 +113,8 @@ h3 { font-size: 1.3rem; line-height: 1.4; margin-bottom: var(--space-2xs); }
 .q p { font-size: 1.4rem; max-width: 46ch; margin: 0 auto var(--space-lg); }
 .scale { display: flex; align-items: center; justify-content: center; gap: clamp(var(--space-xs), 2vw, var(--space-lg)); }
 .scale .end { width: 80px; font-size: 1.05rem; }
-.scale .end.a { color: var(--color-agree); text-align: right; }
-.scale .end.d { color: var(--color-disagree); text-align: left; }
+.scale .end.a { color: var(--color-agree); text-align: left; }
+.scale .end.d { color: var(--color-disagree); text-align: right; }
 .dot { --c: var(--color-neutral); --s: 30px; width: var(--s); height: var(--s); flex: none; border-radius: 50%; border: 2.5px solid var(--c); background: transparent; cursor: pointer; padding: 0; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .dot:hover { background: color-mix(in oklab, var(--c) 18%, transparent); transform: scale(1.06); }
 .dot[aria-checked="true"] { background: var(--c); }

@@ -26,7 +26,7 @@ const body = (code, k) => {
 };
 // mega menu under "Personality Types": hrefFor(code) decides where each card points
 const mega = (hrefFor, allHref) => `<div class="mega" data-r="types"><button class="mega-btn" type="button" aria-expanded="false" aria-controls="mega-panel">Personality Types</button><div class="mega-panel" id="mega-panel" hidden>${Object.keys(G).map(k => `<section class="mega-group" style="--g:var(--color-${k.toLowerCase()});--gt:var(--color-${k.toLowerCase()}-tint)"><h3>${G[k].en}</h3><p>${G[k].line}</p><div class="mega-grid">${G[k].types.map(c => `<a class="mega-card" href="${hrefFor(c)}"><b>${T[c].name}</b><span>${c}</span></a>`).join("")}</div></section>`).join("")}<a class="mega-all" href="${allHref}">সব টাইপ ছবিসহ এক পাতায় দেখুন</a></div></div>`;
-const ver = "33";
+const ver = "35";
 // creator bar at the very end of every page; the menu's "Buy Me a Coffee" scrolls here
 const maker = up => `<section class="maker" id="coffee" aria-labelledby="maker-h"><div class="maker-text"><p class="maker-k">নির্মাতা</p><h2 id="maker-h">শাহরিয়ার</h2><dl class="maker-rows"><div><dt>My Portfolio</dt><dd><a href="https://shahriar799.github.io/" target="_blank" rel="noopener">shahriar799.github.io</a></dd></div><div><dt>স্বেচ্ছা অনুদান</dt><dd><span class="coffee-why">এই সাইট বা এর কোনো content যদি আপনার জীবনে কোনো ধরনের value যোগ করে, তাহলে আপনি আমাদের পাশে থাকতে পারেন (ঐচ্ছিক)।</span>বিকাশ (<b class="code">01314624969</b>)</dd></div><div><dt>Contact</dt><dd class="maker-links"><a href="https://www.facebook.com/siyama.sahariyara.289749" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/8801314624969" target="_blank" rel="noopener">WhatsApp</a></dd></div></dl></div><span class="maker-photo"><img src="${up}images/siam.webp" alt="শাহরিয়ার, সাদা শার্ট আর নীল টাই পরা" width="360" height="477" loading="lazy"></span></section>`;
 const footer = up => `<footer><div class="wrap"><p class="foot-types"><a href="${up}types/">সব Personality Type এক নজরে</a></p>${maker(up)}</div></footer>`;
@@ -49,6 +49,9 @@ function shell({ title, desc, url, image, imgW, imgH, main, depth }) {
 <meta property="og:image:width" content="${imgW}">
 <meta property="og:image:height" content="${imgH}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${up}favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -80,7 +83,7 @@ for (const code of codes) {
 <nav class="report-nav" aria-label="এই পাতার অংশ">${SECT.map(s => `<a href="#${s[0]}">${s[1]}</a>`).join("")}</nav>
 <p class="oneline"><span>এক লাইনে</span>${TEAM[code].line}</p>
 ${SECT.map(s => `<section class="profile-section" id="${s[0]}"><h2>${s[1]}</h2><p class="sub-bn">${s[2]}</p>${body(code, s[0])}</section>`).join("\n")}
-<section class="hook"><h2>আপনি কি ${t.name}?</h2><p>৪৮টি ছোট প্রশ্নের উত্তর দিয়ে দেখুন আপনার ঝোঁক কোন দিকে, আর কোথায় আপনি মাঝামাঝি।</p><a class="btn primary" href="../index.html#/test">Personality Test শুরু করুন</a></section>
+<section class="hook"><h2>আপনি কি ${t.name}?</h2><p>৫৬টি ছোট প্রশ্নের উত্তর দিয়ে দেখুন আপনার ঝোঁক কোন দিকে, আর কোথায় আপনি মাঝামাঝি।</p><a class="btn primary" href="../index.html#/test">Personality Test শুরু করুন</a></section>
 </div>`;
   const desc = strip(P.intro[0]).slice(0, 155);
   fs.writeFileSync(`types/${lc}.html`, shell({ title: `${t.name} (${code}) Personality Type | নিজেকে জানো`, desc, url: `${SITE}types/${lc}.html`, image: `${SITE}images/og-${code}.jpg`, imgW: 1200, imgH: 630, main, depth: 1 }));
