@@ -17,11 +17,12 @@
   const pairs = a => '<dl class="pairs">' + a.map(x => "<dt>" + x[0] + "</dt><dd>" + x[1] + "</dd>").join("") + "</dl>";
 
   function setNav(r) {
-    document.querySelectorAll(".nav a").forEach(a => { if (a.dataset.r === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.querySelectorAll(".nav [data-r]").forEach(a => { if (a.dataset.r === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (window.closeMega) window.closeMega();
   }
   function typeCard(c) {
     const t = T[c];
-    return '<a class="tcard" style="--g:' + gvar(t.g) + ';--gt:' + gtint(t.g) + '" href="#/type/' + c + '"><span class="tart"><img src="images/' + c + '.webp" alt="" width="640" height="1147" loading="lazy"></span><span class="tname">' + t.name + '</span><span class="code">' + c + '</span></a>';
+    return '<a class="tcard" style="--g:' + gvar(t.g) + ';--gt:' + gtint(t.g) + '" href="#/type/' + c + '"><span class="tart"><img src="images/' + c + '.webp" alt="" width="640" height="1147" loading="lazy"></span><span class="tbody"><span class="tname">' + t.name + '</span><span class="code">' + c + '</span><span class="ttag">' + t.tag + '</span><span class="tmore">পুরো প্রোফাইল পড়ুন</span></span></a>';
   }
 
   /* ---------- home ---------- */
@@ -217,8 +218,11 @@
       Object.keys(G).map(k => '<section class="group" style="--g:' + gvar(k) + '"><h2>' + G[k].en + '</h2><p class="group-line">' + G[k].line + '</p><div class="tgrid">' + G[k].types.map(typeCard).join("") + '</div></section>').join("") + '</div>';
   }
 
-  const PSECT = [["intro", "Introduction", "পরিচিতি"], ["think", "How You Think", "আপনি কীভাবে ভাবেন"], ["decide", "How You Make Decisions", "আপনি কীভাবে সিদ্ধান্ত নেন"], ["strengths", "Your Strengths", "আপনার শক্তি"], ["blind", "Your Blind Spots", "যেখানে চোখ এড়িয়ে যায়"], ["rel", "In Relationships", "সম্পর্কে"], ["work", "In Professional Life", "কাজের জীবনে"], ["growth", "Personal Growth", "নিজেকে গড়ার পথ"], ["misread", "What Others May Misunderstand", "মানুষ যা ভুল বোঝে"], ["end", "A Final Reflection", "শেষ কথা"]];
-  function profileBody(P, key) {
+  const PSECT = [["intro", "Introduction", "পরিচিতি"], ["think", "How You Think", "আপনি কীভাবে ভাবেন"], ["decide", "How You Make Decisions", "আপনি কীভাবে সিদ্ধান্ত নেন"], ["strengths", "Your Strengths", "আপনার শক্তি"], ["blind", "Your Blind Spots", "যেখানে চোখ এড়িয়ে যায়"], ["rel", "In Relationships", "সম্পর্কে"], ["work", "In Professional Life", "কাজের জীবনে"], ["team", "In a Team", "দলে আপনি"], ["career", "Career Fit", "যে কাজে স্বাচ্ছন্দ্য পেতে পারেন"], ["growth", "Personal Growth", "নিজেকে গড়ার পথ"], ["misread", "What Others May Misunderstand", "মানুষ যা ভুল বোঝে"], ["end", "A Final Reflection", "শেষ কথা"]];
+  function profileBody(code, key) {
+    const P = window.PROFILE[code], TM = window.TEAM[code], D = DETAIL[code];
+    if (key === "team") return pairs([["দলে আপনার ভূমিকা", TM.role], ["আপনার সাথে কাজ করতে চাইলে", TM.work], ["মতভেদ হলে", TM.conflict]]);
+    if (key === "career") return '<p class="muted small">এগুলো উদাহরণ মাত্র। টাইপ দেখে পেশা ঠিক করবেন না; আগ্রহ, দক্ষতা আর সুযোগ এর চেয়ে অনেক বড় বিষয়। একই টাইপের মানুষ সব পেশাতেই আছেন।</p><h3 class="sub">যেসব ক্ষেত্রে স্বাচ্ছন্দ্য পেতে পারেন</h3>' + pairs(D.career.good) + '<h3 class="sub">যেখানে ক্লান্ত লাগতে পারে</h3>' + pairs(D.career.bad);
     const v = P[key];
     if (key === "end") return '<p class="reflection">' + v + '</p>';
     if (key === "strengths" || key === "blind" || key === "growth" || key === "misread") return pairs(v);
@@ -229,22 +233,23 @@
     setNav("types");
     const t = T[code];
     if (!t) { types(); return; }
-    const P = window.PROFILE[code];
     const mine = (store.get("result", null) || {}).code === code;
-    const cur = PSECT.find(s => s[0] === sec) ? sec : "intro";
-    const idx = PSECT.findIndex(s => s[0] === cur);
-    const s = PSECT[idx], nx = PSECT[idx + 1], pv = PSECT[idx - 1];
-    const body = '<h2>' + s[1] + '</h2><p class="sub-bn">' + s[2] + '</p>' + profileBody(P, cur) +
-      '<div class="pager">' + (pv ? '<a class="btn" href="#/type/' + code + '/' + pv[0] + '">' + pv[1] + '</a>' : '<span></span>') +
-      (nx ? '<a class="btn primary" href="#/type/' + code + '/' + nx[0] + '">পরের অংশ: ' + nx[1] + '</a>' : '<a class="btn primary" href="#/test">Personality Test দিন</a>') + '</div>' +
-      '<p class="small muted perma">এই টাইপের পুরো লেখা এক পাতায়: <a href="types/' + code.toLowerCase() + '.html">' + t.name + ' (' + code + ')</a></p>';
     app.innerHTML = '<div class="wrap view" style="--g:' + gvar(t.g) + ';--gt:' + gtint(t.g) + '">' +
-      '<p><a href="#/types" class="small">Personality Types-এ ফিরে যান</a></p>' +
+      '<p><a href="#/types" class="small">সব Personality Type</a></p>' +
       '<section class="type-head"><div class="type-id"><span class="type-art"><img src="images/' + code + '.webp" alt="' + t.name + ' চরিত্রের ছবি" width="640" height="1147"></span><div><p class="muted">' + G[t.g].en + (mine ? ', এটাই আপনার ফলাফল' : '') + '</p><h1>' + t.name + '</h1><div class="typecode code">' + code + '</div><p class="lead">' + t.tag + '</p></div></div>' +
       '<dl class="letters">' + code.split("").map(ch => '<div><dt><b class="code">' + ch + '</b> ' + L[ch][0] + '</dt><dd>' + L[ch][1] + '</dd></div>').join("") + '</dl></section>' +
-      '<div class="type-body"><nav class="explore" aria-label="Explore this type"><h2>Explore This Type</h2>' +
-      PSECT.map(x => '<a href="#/type/' + code + '/' + x[0] + '"' + (x[0] === cur ? ' aria-current="page"' : '') + '>' + x[1] + '</a>').join("") + '</nav>' +
-      '<article class="type-article">' + body + '</article></div></div>';
+      '<p class="oneline"><span>এক লাইনে</span>' + window.TEAM[code].line + '</p>' +
+      '<div class="type-body"><nav class="explore" aria-label="এই প্রোফাইলের অংশ"><h2>Explore This Type</h2>' +
+      PSECT.map(x => '<a href="#sec-' + x[0] + '" data-jump="sec-' + x[0] + '">' + x[1] + '</a>').join("") + '</nav>' +
+      '<article class="type-article">' + PSECT.map(x => '<section class="profile-section" id="sec-' + x[0] + '"><h2>' + x[1] + '</h2><p class="sub-bn">' + x[2] + '</p>' + profileBody(code, x[0]) + '</section>').join("") +
+      '<section class="hook"><h2>আপনি কি ' + t.name + '?</h2><p>৬০টি ছোট প্রশ্নের উত্তর দিয়ে দেখুন আপনার ঝোঁক কোন দিকে, আর কোথায় আপনি মাঝামাঝি।</p><a class="btn primary" href="#/test">Personality Test শুরু করুন</a></section></article></div></div>';
+    const links = app.querySelectorAll(".explore [data-jump]");
+    links.forEach(l => l.addEventListener("click", e => { e.preventDefault(); document.getElementById(l.dataset.jump).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(l => l.toggleAttribute("aria-current", l.dataset.jump === en.target.id)); }), { rootMargin: "-30% 0px -60% 0px" });
+      app.querySelectorAll(".profile-section").forEach(s => io.observe(s));
+    }
+    if (sec && document.getElementById("sec-" + sec)) setTimeout(() => document.getElementById("sec-" + sec).scrollIntoView(), 0);
   }
 
   /* ---------- router ---------- */

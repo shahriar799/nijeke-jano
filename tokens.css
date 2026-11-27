@@ -11,7 +11,7 @@
   --color-ink: oklch(24% 0.02 265); --color-ink-2: oklch(38% 0.02 265); --color-muted: oklch(50% 0.015 265);
   --color-rule: oklch(89.5% 0.006 260);
   --color-accent: oklch(50% 0.11 165); --color-accent-ink: oklch(99% 0.003 260); --color-focus: oklch(52% 0.15 250);
-  --font-display: "Kalpurush", ui-serif, serif; --font-body: "Kalpurush", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --font-display: "BnDigits", "Kalpurush", ui-serif, serif; --font-body: "BnDigits", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.02em;
 }

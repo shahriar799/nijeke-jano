@@ -1,13 +1,15 @@
 /* Hallmark · shape: app screen · genre: editorial · theme: custom
- * paper: oklch(99.3% 0.002 260) · accent: oklch(50% 0.11 165) · display: Kalpurush · body: Kalpurush
+ * paper: oklch(99.3% 0.002 260) · accent: oklch(50% 0.11 165) · display: Kalpurush · body: Hind Siliguri (digits from Kalpurush)
  * nav: top bar, wordmark and four destinations · signature: the seven-circle agree/disagree scale · states: unanswered, answered, locked, unlocked
  * axes: warm paper/one Bangla face/four group tints · posture: calm reading room · contrast: pass · v2.0.0 */
 /* waive 23: the type code is the result itself, coloured by its group, as on every type card */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the group colours and card grid follow the reference the user chose; copy, story and report are our own */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=10");
+@import url("./base.css?v=10");
 
 @font-face { font-family: "Kalpurush"; src: url("fonts/kalpurush.ttf") format("truetype"); font-display: swap; }
+/* digits only: Hind Siliguri numerals read poorly, so every digit (Bangla and Latin) is drawn from Kalpurush */
+@font-face { font-family: "BnDigits"; src: url("fonts/kalpurush.ttf") format("truetype"); font-display: swap; unicode-range: U+0030-0039, U+09E6-09EF, U+0025; }
 
 :root {
   --color-agree: oklch(50% 0.11 165); --color-disagree: oklch(48% 0.12 305); --color-neutral: oklch(66% 0.01 265);
@@ -18,7 +20,7 @@
   --text-display: clamp(2.4rem, 5vw, 3.6rem); --text-display-s: 1.9rem;
 }
 
-body { font-size: 1.15rem; line-height: 1.75; }
+body { font-size: 1.1rem; line-height: 1.8; }
 h1, h2, h3 { font-synthesis: weight; font-weight: 400; }
 b, strong, .win { font-synthesis: weight; }
 .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
@@ -238,3 +240,56 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
 .profile-section { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
 @media (max-width: 60rem) { .cast, .can { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 40rem) { .bar-row .lbl { flex-wrap: wrap; } .bar-row .tag { order: 3; } }
+
+/* revision 2: headings in Kalpurush, Personality Types mega menu, compact type cards, one-page profiles */
+.typecode, .mark, .tname, .mega-card b, .mega-group h3 { font-family: var(--font-display); }
+.nav { align-items: center; position: static; }
+.bar .wrap { position: relative; }
+.mega { position: static; }
+.mega-btn { border: 0; background: transparent; font: inherit; cursor: pointer; color: var(--color-ink-2); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); font-size: 1rem; }
+.mega-btn::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: var(--space-xs); border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); }
+.mega.open .mega-btn::after { transform: translateY(1px) rotate(-135deg); }
+.mega-btn:hover, .mega.open .mega-btn { background: var(--color-paper-3); color: var(--color-ink); }
+.mega[aria-current="page"] .mega-btn { background: var(--color-ink); color: var(--color-paper); }
+.mega-panel { position: absolute; top: calc(100% + 8px); right: var(--gutter); width: 640px; max-width: calc(100% - 2 * var(--gutter)); max-height: calc(100vh - 96px); overflow-y: auto; background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); box-shadow: 0 18px 40px -18px var(--color-veil); padding: var(--space-lg); z-index: var(--z-dropdown); }
+.mega-group + .mega-group { margin-top: var(--space-md); }
+.mega-group h3 { font-size: 1.25rem; margin-bottom: var(--space-3xs); }
+.mega-group p { font-size: 0.95rem; color: var(--color-ink-2); margin-bottom: var(--space-xs); line-height: 1.6; }
+.mega-group p b { color: var(--g); font-weight: 600; }
+.mega-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); }
+.nav .mega-card { display: flex; flex-direction: column; align-items: center; padding: var(--space-xs) var(--space-2xs); background: var(--gt); border-top: 4px solid var(--g); border-radius: 0 0 8px 8px; text-decoration: none; color: var(--color-ink); text-align: center; transition: background-color var(--dur-short) var(--ease-out); }
+.nav .mega-card:hover { background: color-mix(in oklab, var(--gt) 70%, var(--g) 12%); }
+.mega-card b { font-weight: 400; font-size: 1.05rem; line-height: 1.3; }
+.mega-card span { font-size: 0.85rem; color: var(--g); }
+.nav .mega-all { display: inline-block; padding: 0; border-radius: 0; color: var(--color-ink); margin-top: var(--space-md); font-size: 1rem; }
+
+.tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tcard { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-md); align-items: center; text-align: left; padding: var(--space-sm); border-top: 4px solid var(--g); border-radius: 0 0 12px 12px; background: var(--gt); }
+.tcard .tart { width: 96px; height: 128px; margin: 0; border-radius: 8px; overflow: hidden; background: var(--color-paper); }
+.tcard .tart img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
+.tcard .tbody { display: flex; flex-direction: column; gap: var(--space-3xs); min-width: 0; }
+.tcard .tname { font-size: 1.4rem; line-height: 1.3; }
+.tcard .ttag { font-size: 0.98rem; color: var(--color-ink-2); line-height: 1.55; }
+.tcard .tmore { margin-top: var(--space-2xs); font-size: 0.95rem; color: var(--g); text-decoration: underline; text-underline-offset: 0.2em; }
+.tcard:hover .tmore { text-decoration-thickness: 2px; }
+
+.oneline { margin: var(--space-lg) 0 0; padding: var(--space-md) var(--space-lg); background: var(--gt); border-radius: var(--radius-card); font-family: var(--font-display); font-size: 1.25rem; line-height: 1.6; }
+.oneline span { display: block; font-family: var(--font-body); font-size: 0.9rem; color: var(--g); margin-bottom: var(--space-3xs); }
+.type-article .profile-section:first-child { border-top: none; padding-top: 0; }
+.type-article .profile-section h2 { font-size: 1.8rem; }
+.explore a[aria-current] { background: var(--gt); border-left-color: var(--g); color: var(--color-ink); }
+
+@media (max-width: 60rem) {
+  .mega-panel { right: var(--gutter); left: var(--gutter); width: auto; }
+  .tgrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .mega-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mega-panel { padding: var(--space-md); max-height: calc(100vh - 130px); }
+  .tcard { grid-template-columns: 80px minmax(0, 1fr); }
+  .tcard .tart { width: 80px; height: 108px; }
+}
+.who-for { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg) var(--space-xl); }
+.who-for > div { padding-top: var(--space-sm); border-top: 3px solid var(--color-accent); }
+@media (max-width: 60rem) { .who-for { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .who-for { grid-template-columns: minmax(0, 1fr); } }
