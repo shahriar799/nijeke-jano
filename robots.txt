@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shahriar799.github.io/nijeke-jano/sitemap.xml

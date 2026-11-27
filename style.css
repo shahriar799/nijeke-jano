@@ -213,3 +213,28 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
   .dot.s3 { --s: 44px; } .dot.s2 { --s: 36px; } .dot.s1 { --s: 30px; } .dot { --s: 24px; }
   .type-id { flex-direction: column; align-items: flex-start; }
 }
+
+/* revision: home story, education, results, profiles */
+.micro { margin-top: var(--space-sm); color: var(--color-muted); font-size: 1rem; max-width: 52ch; }
+.cast { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-2xl); }
+.cast .who p { color: var(--color-ink-2); }
+.story .after { margin-top: var(--space-xl); }
+.dim p { color: var(--color-ink-2); }
+.dim .myth { margin-top: var(--space-xs); font-size: 1rem; color: var(--color-muted); }
+.dim .myth span { color: var(--color-ink); }
+.can { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); margin-bottom: var(--space-lg); }
+.caption { margin-top: var(--space-xs); color: var(--color-muted); font-size: 1rem; }
+.cta-end { margin-top: var(--space-xl); }
+.sub-bn { color: var(--color-muted); margin: calc(-1 * var(--space-sm)) 0 var(--space-lg); }
+.reflection { font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.6; max-width: 40ch; border-top: 3px solid var(--g); padding-top: var(--space-md); }
+.perma { margin-top: var(--space-lg); }
+.bars-h { font-size: 1.2rem; margin-bottom: var(--space-xs); }
+.bar-row .lbl { align-items: baseline; gap: var(--space-xs); }
+.bar-row .tag { font-size: 0.9rem; padding: 0 var(--space-xs); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-ink-2); white-space: nowrap; }
+.bar-row .tag.borderline { background: var(--color-sp-tint); color: var(--color-ink); }
+.how .prose p { margin-bottom: var(--space-sm); }
+.share-box .muted { max-width: 64ch; margin-bottom: var(--space-sm); }
+.share-box .share { justify-content: flex-start; padding-top: var(--space-sm); }
+.profile-section { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+@media (max-width: 60rem) { .cast, .can { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .bar-row .lbl { flex-wrap: wrap; } .bar-row .tag { order: 3; } }
