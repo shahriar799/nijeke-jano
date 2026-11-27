@@ -376,3 +376,8 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
 }
 @media (max-width: 40rem) { .nav > a[data-r="home"] { display: none; } }
 @media (max-width: 40rem) { .nav a, .mega-btn { font-size: 0.86rem; padding: var(--space-2xs) var(--space-xs); } .mega-btn::after { margin-left: var(--space-2xs); } }
+
+/* revision 5: numbered pain points, bold hero question */
+.pain-num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--color-sp-tint); color: var(--color-sp); font-family: var(--font-display); font-size: 1.5rem; line-height: 1; }
+.hero .hero-title { font-weight: 700; font-synthesis: weight; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.2; letter-spacing: -0.01em; }
+@media (max-width: 40rem) { .pain-num { width: 36px; height: 36px; border-radius: 10px; font-size: 1.25rem; } .hero .hero-title { font-size: 2.35rem; } }

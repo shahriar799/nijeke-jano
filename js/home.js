@@ -13,7 +13,8 @@
     check: "M5 12.5l4.5 4.5L19 7.5",
     arrow: "M4 12h15 M13 6l6 6-6 6"
   };
-  const pain = (icon, title, body) => '<div class="pain"><span class="pain-ico">' + ico(I[icon]) + '</span><div><h3>“' + title + '”</h3><p>' + body + '</p></div></div>';
+  let pn = 0;
+  const pain = (icon, title, body) => '<div class="pain"><span class="pain-num" aria-hidden="true">' + "০১২৩৪৫৬৭৮৯"[++pn] + '</span><div><h3>“' + title + '”</h3><p>' + body + '</p></div></div>';
   const li = (icon, t) => '<li>' + ico(I[icon]) + '<span>' + t + '</span></li>';
   const card = (title, body, color) => '<div class="fcard"' + (color ? ' style="--g:var(--color-' + color + ');--gt:var(--color-' + color + '-tint)"' : '') + '><h3>' + title + '</h3><p>' + body + '</p></div>';
 
@@ -21,8 +22,8 @@
 '<div class="wrap view home">' +
 
 '<section class="hero"><div>' +
-  '<h1>আপনি কেন এমন?</h1>' +
-  '<p class="lead">নিজের শক্তি, দুর্বলতা আর স্বভাবের মানচিত্র, বাংলায়, প্রায় ১০ মিনিটে।</p>' +
+  '<h1 class="hero-title">আপনি কি সত্যিই নিজেকে চেনেন?</h1>' +
+  '<p class="lead">আপনার ভেতরে লুকিয়ে থাকা ব্যক্তিত্বকে আবিষ্কার করুন MBTI টেস্টের মাধ্যমে।</p>' +
   '<div class="row"><a class="btn primary" href="#/test">Personality Test শুরু করুন</a><a class="btn" href="#/types">১৬টি Personality Type দেখুন</a></div>' +
   '<p class="micro">৬০টি ছোট প্রশ্ন, ফলাফল সাথে সাথে, প্রাথমিক ফলাফল বিনামূল্যে।</p>' +
 '</div><figure class="hero-art"><img src="images/hero-crop.webp" alt="ছাদে পাঁচ বন্ধু, প্রত্যেকে নিজের মতো: কেউ বই পড়ছে, কেউ গল্প করছে, কেউ ছবি তুলছে, কেউ চা ঢালছে" width="1008" height="812"></figure></section>' +
@@ -34,7 +35,6 @@
   pain("chat", "অফিসে কারো সাথে মিলছে না", "আপনি যা বলতে চান, অন্যরা অন্যভাবে বোঝে। সহকর্মীর ধরন বুঝলে কাজ আর সম্পর্ক দুটোই সহজ হয়।") +
   pain("family", "সন্তান কেন এমন করে, বুঝি না", "আপনি চান সে রুটিন ধরে পড়ুক, সে শেখে নিজের মতো করে। তার স্বভাব বুঝলে বকা কমে, দূরত্বও কমে।") +
   pain("target", "এত চেষ্টা করেও মন ভরে না", "অনেক সময় আমরা এমন কাজে বা পরিবেশে থাকি, যা আমাদের স্বভাবের উল্টো দিকে টানে। তখন পরিশ্রমের তুলনায় তৃপ্তি কম লাগে।") +
-  pain("book", "MBTI নিয়ে জানতে চাই, কিন্তু বাংলায় ভালো কিছু পাই না", "ইংরেজিতে ছড়ানো-ছিটানো অনেক কিছু আছে। সহজ বাংলায় গোছানো, বিস্তারিত গাইড এতদিন ছিল না।") +
 '</div></section>' +
 
 '<section class="section" aria-labelledby="ba-h"><h2 id="ba-h">পরীক্ষার আগে আর পরে</h2><div class="ba">' +
