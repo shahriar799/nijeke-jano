@@ -421,3 +421,15 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
 @media (max-width: 40rem) {
   .nav .coffee-link { position: absolute; top: var(--space-xs); right: var(--space-sm); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--color-rule); font-size: 0.82rem; white-space: nowrap; }
 }
+
+/* coffee: cup icon + one friendly Bangla line so the English phrase reads naturally */
+.cup { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.coffee-why { display: block; font-size: 0.95rem; opacity: 0.8; margin-bottom: 4px; }
+/* photo fades into the bar at the bottom (hides the cut-off sleeves) */
+.maker-photo { position: relative; display: block; width: 220px; border-radius: 18px; overflow: hidden; }
+.maker-photo img { display: block; width: 100%; height: auto; }
+.maker-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, var(--color-hook) 97%); pointer-events: none; }
+@media (max-width: 40rem) { .maker-photo { width: 104px; border-radius: 12px; } }
+.cup { display: inline-block; flex: none; }
+.nav .coffee-link, .maker-rows dt { display: inline-flex; align-items: center; white-space: nowrap; }
+.maker-rows dt { display: flex; }
