@@ -91,7 +91,7 @@
       Object.keys(sum).forEach(k => { pct[k] = Math.round((sum[k] + 3 * n[k]) / (6 * n[k]) * 100); });
       const code = (pct.EI >= 50 ? "E" : "I") + (pct.SN >= 50 ? "S" : "N") + (pct.TF >= 50 ? "T" : "F") + (pct.JP >= 50 ? "J" : "P");
       store.set("result", { code: code, pct: pct });
-      store.del("answers2"); store.del("page2"); store.del("paid");
+      store.del("answers2"); store.del("page2");
       location.hash = "#/result";
     }
   }
@@ -159,7 +159,7 @@
       const b = e.currentTarget;
       (navigator.clipboard ? navigator.clipboard.writeText(shareUrl) : Promise.reject()).then(() => { b.textContent = "কপি হয়েছে"; }, () => { b.textContent = shareUrl; });
     });
-    document.getElementById("redo").addEventListener("click", () => { store.del("result"); store.del("paid"); store.del("answers2"); store.del("page2"); location.hash = "#/test"; });
+    document.getElementById("redo").addEventListener("click", () => { store.del("result"); store.del("answers2"); store.del("page2"); location.hash = "#/test"; });
     app.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }));
   }
 
@@ -241,7 +241,7 @@
     const parts = location.hash.replace(/^#\/?/, "").split("/");
     if (parts[0] === "test") test();
     else if (parts[0] === "result") result();
-    else if (parts[0] === "preview" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const c = [(parts[1] || "INFJ").toUpperCase().slice(0, 4)]; result({ code: c[0], pct: { EI: c[0][0] === "E" ? 70 : 30, SN: c[0][1] === "S" ? 70 : 30, TF: c[0][2] === "T" ? 70 : 30, JP: c[0][3] === "J" ? 70 : 30 } }); app.insertAdjacentHTML("afterbegin", '<nav class="report-nav" style="position:static;margin:16px auto;max-width:1320px">' + Object.keys(T).map(k => '<a href="#/preview/' + k + '"' + (k === c[0] ? ' style="font-weight:700;text-decoration:underline"' : '') + '>' + k + '</a>').join("") + '</nav>'); } /* local-only paid preview */
+    else if (parts[0] === "preview" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const c = [(parts[1] || "INFJ").toUpperCase().slice(0, 4)]; result({ code: c[0], pct: { EI: c[0][0] === "E" ? 70 : 30, SN: c[0][1] === "S" ? 70 : 30, TF: c[0][2] === "T" ? 70 : 30, JP: c[0][3] === "J" ? 70 : 30 } }); app.insertAdjacentHTML("afterbegin", '<nav class="report-nav" style="position:static;margin:16px auto;max-width:1320px">' + Object.keys(T).map(k => '<a href="#/preview/' + k + '"' + (k === c[0] ? ' style="font-weight:700;text-decoration:underline"' : '') + '>' + k + '</a>').join("") + '</nav>'); } /* local-only full-report preview */
     else if (parts[0] === "types") types();
     else if (parts[0] === "type") typePage((parts[1] || "").toUpperCase(), parts[2]);
     else home();

@@ -1,6 +1,6 @@
 /* Hallmark · shape: app screen · genre: editorial · theme: custom
  * paper: oklch(99.3% 0.002 260) · accent: oklch(50% 0.11 165) · display: Kalpurush · body: Hind Siliguri (digits from Kalpurush)
- * nav: top bar, wordmark and four destinations · signature: the seven-circle agree/disagree scale · states: unanswered, answered, locked, unlocked
+ * nav: top bar, wordmark and four destinations · signature: the seven-circle agree/disagree scale · states: unanswered, answered
  * axes: warm paper/one Bangla face/four group tints · posture: calm reading room · contrast: pass · v2.0.0 */
 /* waive 23: the type code is the result itself, coloured by its group, as on every type card */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the group colours and card grid follow the reference the user chose; copy, story and report are our own */
@@ -142,8 +142,6 @@ h3 { font-size: 1.3rem; line-height: 1.4; margin-bottom: var(--space-2xs); }
 .hook-list { list-style: none; padding: 0; margin: 0 auto var(--space-lg); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); max-width: 640px; }
 .hook-list li { border: var(--rule-hair) solid color-mix(in oklab, var(--color-hook-ink) 40%, transparent); border-radius: var(--radius-pill); padding: var(--space-2xs) var(--space-sm); font-size: 1rem; }
 .hook .btn.primary { min-height: 56px; font-size: 1.2rem; margin-bottom: var(--space-xs); }
-.locked .blur { filter: blur(6px); user-select: none; pointer-events: none; margin-top: var(--space-md); }
-.lock-tag { display: inline-block; font-size: 1rem; color: var(--color-muted); margin-bottom: var(--space-xs); }
 .report-nav { position: sticky; top: 64px; z-index: var(--z-sticky); background: var(--color-paper); display: flex; gap: var(--space-xs); flex-wrap: wrap; padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
 .report-nav a { text-decoration: none; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--gt); color: var(--color-ink); font-size: 1rem; }
 .steps-list { padding-left: 1.4em; margin: 0; list-style-type: bengali; }
@@ -188,14 +186,6 @@ h3 { font-size: 1.3rem; line-height: 1.4; margin-bottom: var(--space-2xs); }
 .type-article .sub { margin: var(--space-lg) 0 var(--space-sm); color: var(--g); }
 .pager { display: flex; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; padding-top: var(--space-xl); margin-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
 
-/* dialog */
-dialog { border: none; border-radius: var(--radius-card); padding: var(--space-xl); max-width: 460px; width: calc(100% - 32px); background: var(--color-paper); color: var(--color-ink); }
-dialog::backdrop { background: var(--color-veil); }
-dialog ol { padding-left: 1.2em; margin: var(--space-md) 0; list-style-type: bengali; }
-dialog label { display: block; margin-bottom: var(--space-xs); }
-dialog input { width: 100%; min-height: 48px; padding: 0 var(--space-md); border-radius: 10px; border: 1.5px solid var(--color-rule); background: var(--color-paper); color: var(--color-ink); }
-dialog input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.demo { font-size: 1rem; background: var(--color-paper-3); padding: var(--space-xs) var(--space-sm); border-radius: 8px; margin-top: var(--space-md); }
 
 footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-xl); color: var(--color-muted); font-size: 1rem; }
 
