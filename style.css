@@ -16,7 +16,7 @@
   --color-nt: oklch(48% 0.12 305); --color-nf: oklch(50% 0.11 165); --color-sj: oklch(50% 0.09 225); --color-sp: oklch(52% 0.11 65);
   --color-nt-tint: oklch(95% 0.025 305); --color-nf-tint: oklch(95% 0.03 165); --color-sj-tint: oklch(95% 0.022 225); --color-sp-tint: oklch(96% 0.035 85);
   --color-veil: oklch(24% 0.02 265 / 0.45); --color-hook: oklch(24% 0.02 265); --color-hook-ink: oklch(96% 0.004 260);
-  --radius-card: 14px; --container: 1100px;
+  --radius-card: 14px; --container: 1320px;
   --text-display: clamp(2.4rem, 5vw, 3.6rem); --text-display-s: 1.9rem;
 }
 
@@ -293,3 +293,25 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
 .who-for > div { padding-top: var(--space-sm); border-top: 3px solid var(--color-accent); }
 @media (max-width: 60rem) { .who-for { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .who-for { grid-template-columns: minmax(0, 1fr); } }
+
+/* revision 3: wider layout, text fills its column, every card title sits in its own tinted bar */
+.mega-group p, .fcard p, .icard p, .group-line, .lead.wide, .limits-note { max-width: none; }
+.prose.wide p { max-width: 96ch; }
+.lead.wide { margin-bottom: var(--space-xl); }
+.fgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+.fgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fcard, .icard { --g: var(--color-accent); --gt: var(--color-nf-tint); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; padding-bottom: var(--space-lg); }
+.fcard h3, .icard h3 { font-family: var(--font-body); font-weight: 700; font-size: 1.12rem; line-height: 1.45; margin: 0 0 var(--space-sm); padding: var(--space-sm) var(--space-lg); background: color-mix(in oklab, var(--gt) 85%, transparent); border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--g) 30%, transparent); color: var(--color-ink); }
+.fcard > p, .fcard > ul, .icard > p { padding-inline: var(--space-lg); color: var(--color-ink-2); line-height: 1.8; }
+.fcard > p + p, .icard > p + p { margin-top: var(--space-xs); }
+.fcard > ul { padding-left: calc(var(--space-lg) + 1.1em); }
+.fcard .code.muted { font-size: 0.95rem; color: var(--g); }
+.fcard .myth { margin-top: var(--space-sm); font-size: 1rem; color: var(--color-muted); }
+.fcard .myth span { color: var(--color-ink); font-weight: 600; }
+.story .fgrid { margin-block: var(--space-lg); }
+.limits-note { margin-top: var(--space-lg); color: var(--color-ink-2); }
+.items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-block: var(--space-sm) var(--space-md); }
+.type-article .items, .block .items { --g: inherit; }
+.icard { --g: inherit; --gt: inherit; }
+@media (max-width: 60rem) { .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .fgrid, .fgrid.two, .items { grid-template-columns: minmax(0, 1fr); } }

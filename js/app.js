@@ -14,7 +14,7 @@
   const gtint = g => "var(--color-" + g.toLowerCase() + "-tint)";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const paras = a => a.map(p => "<p>" + p + "</p>").join("");
-  const pairs = a => '<dl class="pairs">' + a.map(x => "<dt>" + x[0] + "</dt><dd>" + x[1] + "</dd>").join("") + "</dl>";
+  const pairs = a => '<div class="items">' + a.map(x => '<div class="icard"><h3>' + x[0] + "</h3><p>" + x[1] + "</p></div>").join("") + "</div>";
 
   function setNav(r) {
     document.querySelectorAll(".nav [data-r]").forEach(a => { if (a.dataset.r === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
