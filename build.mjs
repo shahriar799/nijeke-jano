@@ -16,7 +16,7 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const strip = s => String(s).replace(/<[^>]+>/g, "");
 const paras = a => a.map(p => "<p>" + p + "</p>").join("");
 const pairs = a => '<div class="items">' + a.map(x => '<div class="icard"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>').join("") + '</div>';
-const SECT = [["intro", "Introduction", "পরিচিতি"], ["think", "How You Think", "আপনি কীভাবে ভাবেন"], ["decide", "How You Make Decisions", "আপনি কীভাবে সিদ্ধান্ত নেন"], ["strengths", "Your Strengths", "আপনার শক্তি"], ["blind", "Your Blind Spots", "যেখানে চোখ এড়িয়ে যায়"], ["rel", "In Relationships", "সম্পর্কে"], ["work", "In Professional Life", "কাজের জীবনে"], ["team", "In a Team", "দলে আপনি"], ["career", "Career Fit", "যে কাজে স্বাচ্ছন্দ্য পেতে পারেন"], ["growth", "Personal Growth", "নিজেকে গড়ার পথ"], ["misread", "What Others May Misunderstand", "মানুষ যা ভুল বোঝে"], ["end", "A Final Reflection", "শেষ কথা"]];
+const SECT = [["intro", "Introduction", "পরিচিতি"], ["think", "How You Think", "আপনি কীভাবে ভাবেন"], ["decide", "How You Make Decisions", "আপনি কীভাবে সিদ্ধান্ত নেন"], ["strengths", "Your Strengths", "আপনার শক্তি"], ["blind", "Your Weaknesses", "আপনার দুর্বলতা"], ["rel", "In Relationships", "সম্পর্কে"], ["work", "In Professional Life", "কাজের জীবনে"], ["team", "In a Team", "দলে আপনি"], ["career", "Career Fit", "যে কাজে স্বাচ্ছন্দ্য পেতে পারেন"], ["growth", "Personal Growth", "নিজেকে গড়ার পথ"], ["misread", "What Others May Misunderstand", "মানুষ যা ভুল বোঝে"], ["end", "A Final Reflection", "শেষ কথা"]];
 const body = (code, k) => {
   const P = PROFILE[code], TM = TEAM[code], D = DETAIL[code];
   if (k === "team") return pairs([["দলে আপনার ভূমিকা", TM.role], ["আপনার সাথে কাজ করতে চাইলে", TM.work], ["মতভেদ হলে", TM.conflict]]);
@@ -26,7 +26,7 @@ const body = (code, k) => {
 };
 // mega menu under "Personality Types": hrefFor(code) decides where each card points
 const mega = (hrefFor, allHref) => `<div class="mega" data-r="types"><button class="mega-btn" type="button" aria-expanded="false" aria-controls="mega-panel">Personality Types</button><div class="mega-panel" id="mega-panel" hidden>${Object.keys(G).map(k => `<section class="mega-group" style="--g:var(--color-${k.toLowerCase()});--gt:var(--color-${k.toLowerCase()}-tint)"><h3>${G[k].en}</h3><p>${G[k].line}</p><div class="mega-grid">${G[k].types.map(c => `<a class="mega-card" href="${hrefFor(c)}"><b>${T[c].name}</b><span>${c}</span></a>`).join("")}</div></section>`).join("")}<a class="mega-all" href="${allHref}">সব টাইপ ছবিসহ এক পাতায় দেখুন</a></div></div>`;
-const ver = "23";
+const ver = "24";
 
 function shell({ title, desc, url, image, imgW, imgH, main, depth }) {
   const up = depth ? "../" : "";
