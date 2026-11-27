@@ -5,7 +5,7 @@
 /* waive 23: the type code is the result itself, coloured by its group, as on every type card */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the group colours and card grid follow the reference the user chose; copy, story and report are our own */
 @import url("./tokens.css?v=10");
-@import url("./base.css?v=10");
+@import url("./base.css?v=11");
 
 @font-face { font-family: "Kalpurush"; src: url("fonts/kalpurush.ttf") format("truetype"); font-display: swap; }
 /* digits only: Hind Siliguri numerals read poorly, so every digit (Bangla and Latin) is drawn from Kalpurush */
@@ -380,7 +380,7 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
 /* revision 5: numbered pain points, bold hero question */
 .pain-num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--color-sp-tint); color: var(--color-sp); font-family: var(--font-display); font-size: 1.5rem; line-height: 1; }
 .hero .hero-title { font-weight: 700; font-synthesis: weight; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.2; letter-spacing: -0.01em; }
-@media (max-width: 40rem) { .pain-num { width: 36px; height: 36px; border-radius: 10px; font-size: 1.25rem; } .hero .hero-title { font-size: 2.35rem; } }
+@media (max-width: 40rem) { .pain-num { width: 36px; height: 36px; border-radius: 10px; font-size: 1.25rem; } .hero .hero-title { font-size: clamp(2.35rem, calc(17.5vw - 10px), 4rem); text-wrap: wrap; } }
 
 /* result: full-profile link as a tinted glass bar */
 .profile-cta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-md); padding: 14px 20px; border-radius: 12px; background: color-mix(in oklch, var(--gt) 75%, transparent); border: 1px solid color-mix(in oklch, var(--g) 35%, transparent); color: var(--g); font-weight: 700; text-decoration: none; backdrop-filter: blur(6px); transition: background .2s, transform .2s; }

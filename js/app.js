@@ -106,7 +106,7 @@
       app.innerHTML = '<div class="wrap view"><h1>এখনো কোনো ফলাফল নেই</h1><p class="lead" style="margin:16px 0 24px">Personality Test শেষ করলেই এখানে আপনার টাইপ আর রিপোর্ট দেখাবে।</p><a class="btn primary" href="#/test">Personality Test দিন</a></div>';
       return;
     }
-    const t = T[r.code], g = G[t.g], d = DETAIL[r.code], full = FULL[r.code], paid = prev ? true : store.get("paid", false);
+    const t = T[r.code], g = G[t.g], d = DETAIL[r.code], full = FULL[r.code];
     const P = window.PROFILE[r.code];
     const dims = [["EI", "E", "I"], ["SN", "S", "N"], ["TF", "T", "F"], ["JP", "J", "P"]];
     const strength = p => { const x = Math.abs(p - 50); return x <= 5 ? ["প্রায় সমান", "borderline"] : x <= 15 ? ["হালকা ঝোঁক", "mild"] : x <= 30 ? ["স্পষ্ট ঝোঁক", "clear"] : ["খুব স্পষ্ট ঝোঁক", "strong"]; };
@@ -134,11 +134,6 @@
 
     if (!full || !d) {
       html += '';
-    } else if (!paid) {
-      html += '<section class="block teaser"><span class="lock-tag">পুরো রিপোর্ট থেকে একটু</span><h2>What Makes You Dangerous</h2><div class="prose"><p>' + full.dangerous[0] + '</p></div>' +
-        '<div class="locked" aria-hidden="true"><div class="blur prose"><p>' + full.dangerous[1] + '</p><p>' + full.dangerous[2] + '</p></div></div></section>' +
-        '<section class="hook"><h2>মিলে যাচ্ছে, তাই না?</h2><p>পুরো রিপোর্টে আপনার জন্য সাতটি অংশ:</p><ul class="hook-list">' +
-        REPORT.map(x => '<li>' + x[1] + '</li>').join("") + '</ul><button class="btn primary" type="button" id="unlock">পুরো রিপোর্ট খুলুন, মাত্র ৳৯</button><p class="small">এক কাপ চায়ের চেয়েও কম।</p></section>';
     } else {
       html += '<nav class="report-nav" aria-label="রিপোর্টের অংশ">' + REPORT.map(x => '<a href="#rep-' + x[0] + '" data-jump="rep-' + x[0] + '">' + x[1] + '</a>').join("") + '</nav>' +
         '<section class="block" id="rep-career"><h2>Career Paths</h2><p class="muted small">নিচের কাজগুলো উদাহরণ মাত্র। টাইপ দেখে পেশা ঠিক করবেন না; আগ্রহ, দক্ষতা আর সুযোগ এর চেয়ে অনেক বড় বিষয়।</p><div class="prose">' + paras(d.career.p) + '</div><div class="grid2" style="margin-top:24px"><div><h3>যে কাজে ভালো করবেন</h3>' + pairs(d.career.good) + '</div><div><h3>যে কাজে কষ্ট পাবেন</h3>' + pairs(d.career.bad) + '</div></div></section>' +
@@ -161,8 +156,6 @@
       (navigator.clipboard ? navigator.clipboard.writeText(shareUrl) : Promise.reject()).then(() => { b.textContent = "কপি হয়েছে"; }, () => { b.textContent = shareUrl; });
     });
     document.getElementById("redo").addEventListener("click", () => { store.del("result"); store.del("paid"); store.del("answers2"); store.del("page2"); location.hash = "#/test"; });
-    const u = document.getElementById("unlock");
-    if (u) u.addEventListener("click", openPay);
     app.querySelectorAll("[data-jump]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }));
   }
 
@@ -196,17 +189,6 @@
     function wrap(s, x0, y0, maxW, lh) { let line = "", y = y0; s.split(" ").forEach(wd => { const t2 = line ? line + " " + wd : wd; if (x.measureText(t2).width > maxW && line) { x.fillText(line, x0, y); line = wd; y += lh; } else line = t2; }); x.fillText(line, x0, y); }
   }
 
-  /* ---------- payment (demo) ---------- */
-  const dlg = document.getElementById("pay");
-  function openPay() { document.getElementById("pay-err").textContent = ""; if (dlg.showModal) dlg.showModal(); document.getElementById("trx").focus(); }
-  document.getElementById("pay-close").addEventListener("click", () => dlg.close());
-  document.getElementById("trx").addEventListener("input", () => { document.getElementById("pay-err").textContent = ""; });
-  document.getElementById("pay-form").addEventListener("submit", e => {
-    e.preventDefault();
-    const v = document.getElementById("trx").value.trim();
-    if (!/^[A-Za-z0-9]{8,10}$/.test(v)) { document.getElementById("pay-err").textContent = "সঠিক TrxID দিন (৮ থেকে ১০ অক্ষরের ইংরেজি অক্ষর ও সংখ্যা)।"; return; }
-    store.set("paid", true); dlg.close(); result(); window.scrollTo(0, 0);
-  });
 
   /* ---------- personality types ---------- */
   function types() {

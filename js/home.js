@@ -25,7 +25,7 @@
   '<h1 class="hero-title">আপনি কি সত্যিই নিজেকে চেনেন?</h1>' +
   '<p class="lead">আপনার ভেতরে লুকিয়ে থাকা ব্যক্তিত্বকে আবিষ্কার করুন MBTI টেস্টের মাধ্যমে।</p>' +
   '<div class="row"><a class="btn primary" href="#/test">Personality Test শুরু করুন</a><a class="btn" href="#/types">১৬টি Personality Type দেখুন</a></div>' +
-  '<p class="micro">৪৮টি ছোট প্রশ্ন, ফলাফল সাথে সাথে, প্রাথমিক ফলাফল বিনামূল্যে।</p>' +
+  '<p class="micro">৪৮টি ছোট প্রশ্ন, ফলাফল সাথে সাথে, পুরো রিপোর্ট সম্পূর্ণ ফ্রি।</p>' +
 '</div><figure class="hero-art"><img src="images/hero-crop.webp" alt="ছাদে পাঁচ বন্ধু, প্রত্যেকে নিজের মতো: কেউ বই পড়ছে, কেউ গল্প করছে, কেউ ছবি তুলছে, কেউ চা ঢালছে" width="1008" height="812"></figure></section>' +
 
 '<section class="section pains-wrap" aria-labelledby="pain-h"><h2 id="pain-h">এর কোনোটা কি আপনার সাথে মেলে?</h2><p class="lead wide">একটু সৎভাবে ভাবুন। নিচের কোনো একটা কথাও যদি নিজের মনে হয়, এই পরীক্ষা আপনার জন্য।</p><div class="pains">' +
