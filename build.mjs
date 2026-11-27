@@ -26,7 +26,7 @@ const body = (code, k) => {
 };
 // mega menu under "Personality Types": hrefFor(code) decides where each card points
 const mega = (hrefFor, allHref) => `<div class="mega" data-r="types"><button class="mega-btn" type="button" aria-expanded="false" aria-controls="mega-panel">Personality Types</button><div class="mega-panel" id="mega-panel" hidden>${Object.keys(G).map(k => `<section class="mega-group" style="--g:var(--color-${k.toLowerCase()});--gt:var(--color-${k.toLowerCase()}-tint)"><h3>${G[k].en}</h3><p>${G[k].line}</p><div class="mega-grid">${G[k].types.map(c => `<a class="mega-card" href="${hrefFor(c)}"><b>${T[c].name}</b><span>${c}</span></a>`).join("")}</div></section>`).join("")}<a class="mega-all" href="${allHref}">সব টাইপ ছবিসহ এক পাতায় দেখুন</a></div></div>`;
-const ver = "22";
+const ver = "23";
 
 function shell({ title, desc, url, image, imgW, imgH, main, depth }) {
   const up = depth ? "../" : "";
@@ -77,7 +77,7 @@ for (const code of codes) {
 <nav class="report-nav" aria-label="এই পাতার অংশ">${SECT.map(s => `<a href="#${s[0]}">${s[1]}</a>`).join("")}</nav>
 <p class="oneline"><span>এক লাইনে</span>${TEAM[code].line}</p>
 ${SECT.map(s => `<section class="profile-section" id="${s[0]}"><h2>${s[1]}</h2><p class="sub-bn">${s[2]}</p>${body(code, s[0])}</section>`).join("\n")}
-<section class="hook"><h2>আপনি কি ${t.name}?</h2><p>৬০টি ছোট প্রশ্নের উত্তর দিয়ে দেখুন আপনার ঝোঁক কোন দিকে, আর কোথায় আপনি মাঝামাঝি।</p><a class="btn primary" href="../index.html#/test">Personality Test শুরু করুন</a></section>
+<section class="hook"><h2>আপনি কি ${t.name}?</h2><p>৪৮টি ছোট প্রশ্নের উত্তর দিয়ে দেখুন আপনার ঝোঁক কোন দিকে, আর কোথায় আপনি মাঝামাঝি।</p><a class="btn primary" href="../index.html#/test">Personality Test শুরু করুন</a></section>
 </div>`;
   const desc = strip(P.intro[0]).slice(0, 155);
   fs.writeFileSync(`types/${lc}.html`, shell({ title: `${t.name} (${code}) Personality Type | নিজেকে জানো`, desc, url: `${SITE}types/${lc}.html`, image: `${SITE}images/og-${code}.jpg`, imgW: 1200, imgH: 630, main, depth: 1 }));

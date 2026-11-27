@@ -90,7 +90,7 @@
       const pct = {};
       Object.keys(sum).forEach(k => { pct[k] = Math.round((sum[k] + 3 * n[k]) / (6 * n[k]) * 100); });
       const code = (pct.EI >= 50 ? "E" : "I") + (pct.SN >= 50 ? "S" : "N") + (pct.TF >= 50 ? "T" : "F") + (pct.JP >= 50 ? "J" : "P");
-      store.set("result", { code: code, at: pct.AT >= 50 ? "A" : "T", pct: pct });
+      store.set("result", { code: code, pct: pct });
       store.del("answers2"); store.del("page2"); store.del("paid");
       location.hash = "#/result";
     }
@@ -99,16 +99,16 @@
   /* ---------- result ---------- */
   const REPORT = [["career", "Career Paths"], ["growth", "Personal Growth"], ["rel", "Relationships"], ["danger", "What Makes You Dangerous"], ["people", "আপনার মতো ১৫ জন"], ["watch", "What to Watch"], ["library", "Personal Library"]];
 
-  function result() {
+  function result(prev) {
     setNav("result");
-    const r = store.get("result", null);
+    const r = prev || store.get("result", null);
     if (!r) {
       app.innerHTML = '<div class="wrap view"><h1>এখনো কোনো ফলাফল নেই</h1><p class="lead" style="margin:16px 0 24px">Personality Test শেষ করলেই এখানে আপনার টাইপ আর রিপোর্ট দেখাবে।</p><a class="btn primary" href="#/test">Personality Test দিন</a></div>';
       return;
     }
-    const t = T[r.code], g = G[t.g], d = DETAIL[r.code], full = FULL[r.code], paid = store.get("paid", false);
+    const t = T[r.code], g = G[t.g], d = DETAIL[r.code], full = FULL[r.code], paid = prev ? true : store.get("paid", false);
     const P = window.PROFILE[r.code];
-    const dims = [["EI", "E", "I"], ["SN", "S", "N"], ["TF", "T", "F"], ["JP", "J", "P"], ["AT", "A", "T2"]];
+    const dims = [["EI", "E", "I"], ["SN", "S", "N"], ["TF", "T", "F"], ["JP", "J", "P"]];
     const strength = p => { const x = Math.abs(p - 50); return x <= 5 ? ["প্রায় সমান", "borderline"] : x <= 15 ? ["হালকা ঝোঁক", "mild"] : x <= 30 ? ["স্পষ্ট ঝোঁক", "clear"] : ["খুব স্পষ্ট ঝোঁক", "strong"]; };
     const bars = dims.map(x => {
       const p = r.pct[x[0]], a = L[x[1]], b = L[x[2]], st = strength(p);
@@ -118,19 +118,17 @@
     const flip = { E: "I", I: "E", S: "N", N: "S", T: "F", F: "T", J: "P", P: "J" };
     const close = dims.slice(0, 4).map((x, i) => [x, i]).filter(o => Math.abs(r.pct[o[0][0]] - 50) <= 5);
     const alts = close.map(o => { const c = r.code.split(""); c[o[1]] = flip[c[o[1]]]; return c.join(""); });
-    const atClose = Math.abs(r.pct.AT - 50) <= 5;
     const how = '<section class="block how"><h2>আপনার টাইপ কীভাবে ঠিক হলো</h2><div class="prose"><p>প্রতিটা মাত্রায় ১২টি বাক্যে আপনার উত্তর যোগ করে দেখা হয়েছে আপনি কোন দিকে বেশি ঝুঁকেছেন। যে দিকে ৫০ শতাংশের বেশি, সেই অক্ষরটা আপনার টাইপে এসেছে। শতাংশটা কোনো নম্বর বা যোগ্যতার মাপ না; এটা শুধু দেখায় এই প্রশ্নগুলোতে আপনার উত্তর কোন দিকে কতটা হেলেছে।</p>' +
       (close.length ? '<p><b>খেয়াল করুন:</b> ' + close.map(o => o[0][0].split("").join("/")).join(", ") + ' মাত্রায় আপনার স্কোর প্রায় সমান। এমন হলে কাছের টাইপও আপনাকে বর্ণনা করতে পারে: ' + alts.map(c => '<a href="#/type/' + c + '">' + T[c].name + ' (' + c + ')</a>').join(", ") + '। দুটোর বর্ণনা পড়ে দেখুন কোনটা বেশি মেলে।</p>' : '<p>কোনো মাত্রায় আপনার স্কোর মাঝামাঝি না, তাই এই টাইপটা আপনার উত্তরের তুলনামূলক স্পষ্ট প্রতিফলন। তবু এটা একটা ইঙ্গিত, শেষ কথা না।</p>') +
-      (atClose ? '<p>A/T মাত্রাতেও আপনি মাঝামাঝি, তাই -A আর -T দুটোর ব্যাখ্যাই পড়ে দেখতে পারেন।</p>' : '') + '</div></section>';
+      '</div></section>';
 
     let html = '<div class="wrap view" style="--g:' + gvar(t.g) + ';--gt:' + gtint(t.g) + '">' +
-      '<section class="res-head"><div><span class="res-art"><img src="images/' + r.code + '.webp" alt="' + t.name + ' চরিত্রের ছবি" width="640" height="1147"></span><p class="muted">আপনার উত্তর থেকে সম্ভাব্য টাইপ</p><div class="typecode code">' + r.code + '-' + r.at + '</div>' +
+      '<section class="res-head"><div><span class="res-art"><img src="images/' + r.code + '.webp" alt="' + t.name + ' চরিত্রের ছবি" width="640" height="1147"></span><p class="muted">আপনার উত্তর থেকে সম্ভাব্য টাইপ</p><div class="typecode code">' + r.code + '</div>' +
       '<h1>' + t.name + '</h1><p class="lead">' + t.tag + '</p><p class="muted small">' + g.en + ' দলের অংশ</p></div>' +
-      '<div class="card bars"><h2 class="bars-h">পাঁচটি মাত্রায় আপনার ঝোঁক</h2>' + bars + '</div></section>' +
+      '<div class="card bars"><h2 class="bars-h">চারটি মাত্রায় আপনার ঝোঁক</h2>' + bars + '</div></section>' +
       how +
       '<section class="block"><h2>আপনার টাইপ যা বলে</h2><div class="prose">' + paras(P.intro) + '</div>' +
       '<p style="margin-top:16px"><a href="#/type/' + r.code + '">' + t.name + ' (' + r.code + ') এর পুরো প্রোফাইল পড়ুন</a></p></section>' +
-      '<section class="block"><h2>শেষের -' + r.at + ' মানে কী</h2><div class="prose"><p>' + window.AT_TEXT[r.at] + '</p></div></section>' +
       '<section class="block grid2"><div class="card"><h3>আপনার শক্তি</h3><ul class="list">' + P.strengths.map(s => '<li>' + s[0] + '</li>').join("") + '</ul></div>' +
       '<div class="card"><h3>যেখানে চোখ এড়িয়ে যেতে পারে</h3><ul class="list">' + P.blind.map(s => '<li>' + s[0] + '</li>').join("") + '</ul></div></section>';
 
@@ -144,7 +142,7 @@
     } else {
       html += '<nav class="report-nav" aria-label="রিপোর্টের অংশ">' + REPORT.map(x => '<a href="#rep-' + x[0] + '" data-jump="rep-' + x[0] + '">' + x[1] + '</a>').join("") + '</nav>' +
         '<section class="block" id="rep-career"><h2>Career Paths</h2><p class="muted small">নিচের কাজগুলো উদাহরণ মাত্র। টাইপ দেখে পেশা ঠিক করবেন না; আগ্রহ, দক্ষতা আর সুযোগ এর চেয়ে অনেক বড় বিষয়।</p><div class="prose">' + paras(d.career.p) + '</div><div class="grid2" style="margin-top:24px"><div><h3>যে কাজে ভালো করবেন</h3>' + pairs(d.career.good) + '</div><div><h3>যে কাজে কষ্ট পাবেন</h3>' + pairs(d.career.bad) + '</div></div></section>' +
-        '<section class="block" id="rep-growth"><h2>Personal Growth</h2><p class="muted" style="margin-bottom:16px">আপনার ' + r.code + '-' + r.at + ' ফলাফলের জন্য ছয়টি ধাপ।</p><ol class="steps-list">' + full.growth.map(x => '<li><h3>' + x[0] + '</h3><p>' + x[1] + '</p></li>').join("") + '</ol></section>' +
+        '<section class="block" id="rep-growth"><h2>Personal Growth</h2><p class="muted" style="margin-bottom:16px">আপনার ' + r.code + ' ফলাফলের জন্য ছয়টি ধাপ।</p><ol class="steps-list">' + full.growth.map(x => '<li><h3>' + x[0] + '</h3><p>' + x[1] + '</p></li>').join("") + '</ol></section>' +
         '<section class="block" id="rep-rel"><h2>Relationships</h2><div class="prose">' + paras(d.love) + paras(d.friends.slice(0, 2)) + '</div></section>' +
         '<section class="block danger" id="rep-danger"><h2>What Makes You Dangerous</h2><ol class="danger-list">' + full.dangerous.map(x => '<li>' + x + '</li>').join("") + '</ol></section>' +
         '<section class="block" id="rep-people"><h2>আপনার মতো ১৫ জন</h2><p class="muted small" style="margin-bottom:12px">বাস্তব আর কাল্পনিক। এঁদের টাইপ ভক্ত ও লেখকদের প্রচলিত ধারণা; কেউ নিজে পরীক্ষা দিয়ে প্রমাণ করেননি।</p><div class="people">' +
@@ -180,12 +178,12 @@
       x.fillStyle = tint; x.fillRect(0, 0, W, H);
       const ih = 720, iw = ih * img.width / img.height; x.drawImage(img, W - iw - 30, 50, iw, ih);
       x.fillStyle = ink; x.font = "44px Kalpurush"; x.fillText("আমার Personality Type", 70, 140);
-      x.fillStyle = grp; x.font = "140px Kalpurush"; x.fillText(r.code + "-" + r.at, 64, 290);
+      x.fillStyle = grp; x.font = "140px Kalpurush"; x.fillText(r.code, 64, 290);
       x.fillStyle = ink; x.font = "76px Kalpurush"; x.fillText(t.name, 70, 390);
       x.font = "38px Kalpurush"; wrap(t.tag, 70, 470, 560, 56);
       x.fillStyle = paper; x.fillRect(50, 800, W - 100, 440);
-      [["EI", "E", "I"], ["SN", "S", "N"], ["TF", "T", "F"], ["JP", "J", "P"], ["AT", "A", "T"]].forEach((d, i) => {
-        const p = r.pct[d[0]], y = 870 + i * 76, win = p >= 50, w = (W - 180) * Math.max(p, 100 - p) / 100;
+      [["EI", "E", "I"], ["SN", "S", "N"], ["TF", "T", "F"], ["JP", "J", "P"]].forEach((d, i) => {
+        const p = r.pct[d[0]], y = 880 + i * 92, win = p >= 50, w = (W - 180) * Math.max(p, 100 - p) / 100;
         x.fillStyle = ink; x.font = "34px Kalpurush";
         x.fillText(d[1] + " " + bn(p) + "%", 90, y); x.textAlign = "right"; x.fillText(bn(100 - p) + "% " + d[2], W - 90, y); x.textAlign = "left";
         x.fillStyle = tint; x.fillRect(90, y + 16, W - 180, 14);
@@ -242,7 +240,7 @@
       '<div class="type-body"><nav class="explore" aria-label="এই প্রোফাইলের অংশ"><h2>Explore This Type</h2>' +
       PSECT.map(x => '<a href="#sec-' + x[0] + '" data-jump="sec-' + x[0] + '">' + x[1] + '</a>').join("") + '</nav>' +
       '<article class="type-article">' + PSECT.map(x => '<section class="profile-section" id="sec-' + x[0] + '"><h2>' + x[1] + '</h2><p class="sub-bn">' + x[2] + '</p>' + profileBody(code, x[0]) + '</section>').join("") +
-      '<section class="hook"><h2>আপনি কি ' + t.name + '?</h2><p>৬০টি ছোট প্রশ্নের উত্তর দিয়ে দেখুন আপনার ঝোঁক কোন দিকে, আর কোথায় আপনি মাঝামাঝি।</p><a class="btn primary" href="#/test">Personality Test শুরু করুন</a></section></article></div></div>';
+      '<section class="hook"><h2>আপনি কি ' + t.name + '?</h2><p>৪৮টি ছোট প্রশ্নের উত্তর দিয়ে দেখুন আপনার ঝোঁক কোন দিকে, আর কোথায় আপনি মাঝামাঝি।</p><a class="btn primary" href="#/test">Personality Test শুরু করুন</a></section></article></div></div>';
     const links = app.querySelectorAll(".explore [data-jump]");
     links.forEach(l => l.addEventListener("click", e => { e.preventDefault(); document.getElementById(l.dataset.jump).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }));
     if ("IntersectionObserver" in window) {
@@ -257,6 +255,7 @@
     const parts = location.hash.replace(/^#\/?/, "").split("/");
     if (parts[0] === "test") test();
     else if (parts[0] === "result") result();
+    else if (parts[0] === "preview" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const c = [(parts[1] || "INFJ").toUpperCase().slice(0, 4)]; result({ code: c[0], pct: { EI: c[0][0] === "E" ? 70 : 30, SN: c[0][1] === "S" ? 70 : 30, TF: c[0][2] === "T" ? 70 : 30, JP: c[0][3] === "J" ? 70 : 30 } }); app.insertAdjacentHTML("afterbegin", '<nav class="report-nav" style="position:static;margin:16px auto;max-width:1320px">' + Object.keys(T).map(k => '<a href="#/preview/' + k + '"' + (k === c[0] ? ' style="font-weight:700;text-decoration:underline"' : '') + '>' + k + '</a>').join("") + '</nav>'); } /* local-only paid preview */
     else if (parts[0] === "types") types();
     else if (parts[0] === "type") typePage((parts[1] || "").toUpperCase(), parts[2]);
     else home();
