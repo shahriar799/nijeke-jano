@@ -386,3 +386,9 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: va
 .profile-cta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-md); padding: 14px 20px; border-radius: 12px; background: color-mix(in oklch, var(--gt) 75%, transparent); border: 1px solid color-mix(in oklch, var(--g) 35%, transparent); color: var(--g); font-weight: 700; text-decoration: none; backdrop-filter: blur(6px); transition: background .2s, transform .2s; }
 .profile-cta:hover { background: var(--gt); transform: translateY(-1px); }
 .profile-cta b { font-size: 1.3rem; line-height: 1; }
+
+/* editable share caption */
+.cap-lbl { display: block; font-weight: 600; margin-top: var(--space-sm); margin-bottom: var(--space-3xs); }
+.cap { display: block; width: 100%; max-width: 64ch; font: inherit; font-size: 1rem; line-height: 1.6; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--color-line, #d9dce3); background: var(--color-paper); color: var(--color-ink); resize: vertical; }
+.cap:focus { outline: 2px solid var(--g, currentColor); outline-offset: 1px; }
+.cap-note { margin-top: var(--space-3xs); }

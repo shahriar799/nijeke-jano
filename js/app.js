@@ -145,12 +145,16 @@
         '<section class="block" id="rep-watch"><h2>What to Watch</h2><div class="shelf">' + full.watch.map(w => '<div class="item"><span class="kind">' + w[1] + '</span><h3>' + w[0] + '</h3><p class="muted">' + w[2] + '</p></div>').join("") + '</div></section>' +
         '<section class="block" id="rep-library"><h2>Personal Library</h2><div class="shelf">' + full.library.map(b => '<div class="item"><span class="kind">' + b[1] + '</span><h3>' + b[0] + '</h3><p class="muted">' + b[2] + '</p></div>').join("") + '</div></section>';
     }
-    html += '<section class="block share-box"><h2>শেয়ার করুন</h2><p class="muted">লিংক শেয়ার করলে শুধু আপনার টাইপের সাধারণ পরিচিতি যায়; আপনার উত্তর বা শতাংশ লিংকে থাকে না। শতাংশসহ ছবি চাইলে কার্ডটা নামিয়ে নিজে শেয়ার করুন।</p><div class="share"><button class="btn primary" type="button" id="card">শেয়ার কার্ড নামান</button><a class="btn" id="fb" target="_blank" rel="noopener">Facebook-এ শেয়ার করুন</a><button class="btn" type="button" id="copy">লিংক কপি করুন</button><button class="btn" type="button" id="redo">আবার Personality Test দিন</button></div></section></div>';
+    html += '<section class="block share-box"><h2>শেয়ার করুন</h2><p class="muted">লিংক শেয়ার করলে শুধু আপনার টাইপের সাধারণ পরিচিতি যায়; আপনার উত্তর বা শতাংশ লিংকে থাকে না। শতাংশসহ ছবি চাইলে কার্ডটা নামিয়ে নিজে শেয়ার করুন।</p><label class="cap-lbl" for="cap">ক্যাপশন (নিজের মতো বদলে নিন)</label><textarea id="cap" class="cap" rows="4"></textarea><p class="small muted cap-note" id="cap-note">Facebook নিজে থেকে ক্যাপশন বসাতে দেয় না। তাই Facebook বাটন চাপলে ক্যাপশনটা কপি হয়ে যাবে, পোস্টের লেখার ঘরে চেপে ধরে Paste করুন।</p><div class="share"><button class="btn primary" type="button" id="card">শেয়ার কার্ড নামান</button><a class="btn" id="fb" target="_blank" rel="noopener">Facebook-এ শেয়ার করুন</a><button class="btn" type="button" id="copy">লিংক কপি করুন</button><button class="btn" type="button" id="redo">আবার Personality Test দিন</button></div></section></div>';
     app.innerHTML = html;
 
     const shareUrl = location.origin + location.pathname.replace(/index\.html$/, "") + "types/" + r.code.toLowerCase() + ".html";
     document.getElementById("card").addEventListener("click", () => shareCard(r, t));
     document.getElementById("fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl);
+    const cap = document.getElementById("cap");
+    cap.value = "আমি একজন " + t.name + " (" + r.code + ")। " + t.tag + "\n\nতুমি কোন টাইপ? মাত্র ৪৮টি প্রশ্ন, পুরোটা ফ্রি, বাংলায়:\n" + shareUrl;
+    const copyCap = () => { const done = () => { document.getElementById("cap-note").textContent = "ক্যাপশন কপি হয়েছে। Facebook-এর লেখার ঘরে Paste করুন।"; }; if (navigator.clipboard) navigator.clipboard.writeText(cap.value).then(done, () => {}); else { cap.select(); try { document.execCommand("copy"); done(); } catch (e) {} } };
+    document.getElementById("fb").addEventListener("click", copyCap);
     document.getElementById("copy").addEventListener("click", e => {
       const b = e.currentTarget;
       (navigator.clipboard ? navigator.clipboard.writeText(shareUrl) : Promise.reject()).then(() => { b.textContent = "কপি হয়েছে"; }, () => { b.textContent = shareUrl; });
