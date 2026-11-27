@@ -1,5 +1,11 @@
 /* Personality Types mega menu: a button that opens a panel; closes on outside click, Escape, or choosing a type. */
 (function () {
+  document.querySelectorAll('a[href="#coffee"]').forEach(a => a.addEventListener("click", e => {
+    const t = document.getElementById("coffee");
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }));
   const m = document.querySelector(".mega");
   if (!m) return;
   const btn = m.querySelector(".mega-btn"), panel = m.querySelector(".mega-panel");

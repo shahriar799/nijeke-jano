@@ -26,7 +26,10 @@ const body = (code, k) => {
 };
 // mega menu under "Personality Types": hrefFor(code) decides where each card points
 const mega = (hrefFor, allHref) => `<div class="mega" data-r="types"><button class="mega-btn" type="button" aria-expanded="false" aria-controls="mega-panel">Personality Types</button><div class="mega-panel" id="mega-panel" hidden>${Object.keys(G).map(k => `<section class="mega-group" style="--g:var(--color-${k.toLowerCase()});--gt:var(--color-${k.toLowerCase()}-tint)"><h3>${G[k].en}</h3><p>${G[k].line}</p><div class="mega-grid">${G[k].types.map(c => `<a class="mega-card" href="${hrefFor(c)}"><b>${T[c].name}</b><span>${c}</span></a>`).join("")}</div></section>`).join("")}<a class="mega-all" href="${allHref}">সব টাইপ ছবিসহ এক পাতায় দেখুন</a></div></div>`;
-const ver = "27";
+const ver = "29";
+// creator bar at the very end of every page; the menu's "Buy Me a Coffee" scrolls here
+const maker = up => `<section class="maker" id="coffee" aria-labelledby="maker-h"><div class="maker-text"><p class="maker-k">নির্মাতা</p><h2 id="maker-h">শাহরিয়ার</h2><dl class="maker-rows"><div><dt>My Portfolio</dt><dd><a href="https://shahriar799.github.io/" target="_blank" rel="noopener">shahriar799.github.io</a></dd></div><div><dt>Buy Me a Coffee</dt><dd>বিকাশ (Send Money): <b class="code">01314624969</b></dd></div><div><dt>Contact</dt><dd class="maker-links"><a href="https://www.facebook.com/siyama.sahariyara.289749" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/8801314624969" target="_blank" rel="noopener">WhatsApp</a></dd></div></dl></div><img class="maker-photo" src="${up}images/siam.webp" alt="শাহরিয়ার, সাদা শার্ট আর নীল টাই পরা" width="360" height="477" loading="lazy"></section>`;
+const footer = up => `<footer><div class="wrap"><p class="foot-types"><a href="${up}types/">সব Personality Type এক নজরে</a></p>${maker(up)}</div></footer>`;
 
 function shell({ title, desc, url, image, imgW, imgH, main, depth }) {
   const up = depth ? "../" : "";
@@ -54,9 +57,9 @@ function shell({ title, desc, url, image, imgW, imgH, main, depth }) {
 </head>
 <body>
 <header class="bar"><div class="wrap"><a class="mark" href="${up}index.html#/">নিজেকে জানো</a>
-<nav class="nav" aria-label="প্রধান"><a href="${up}index.html#/">Home</a><a href="${up}index.html#/test">Personality Test</a>${mega(c => up + "types/" + c.toLowerCase() + ".html", up + "types/")}<a href="${up}index.html#/result">My Result</a></nav></div></header>
+<nav class="nav" aria-label="প্রধান"><a href="${up}index.html#/">Home</a><a href="${up}index.html#/test">Personality Test</a>${mega(c => up + "types/" + c.toLowerCase() + ".html", up + "types/")}<a href="${up}index.html#/result">My Result</a><a href="#coffee" class="coffee-link">Buy Me a Coffee</a></nav></div></header>
 <main>${main}</main>
-<footer><div class="wrap"><p><a href="${up}types/">সব Personality Type এক নজরে</a></p></div></footer>
+${footer(up)}
 <script src="${up}js/menu.js?v=${ver}"></script>
 </body>
 </html>
@@ -91,6 +94,7 @@ fs.writeFileSync("types/index.html", shell({ title: "১৬টি Personality Ty
 let idx = fs.readFileSync("index.html", "utf8");
 idx = idx.replace(/<!--mega-->[\s\S]*?<!--\/mega-->|<a href="#\/types" data-r="types">Personality Types<\/a>/, "<!--mega-->" + mega(c => "#/type/" + c, "#/types") + "<!--/mega-->");
 idx = idx.replace(/<main id="app">[\s\S]*?<\/main>/, '<main id="app"><!--home-->' + ctx.window.HOME_HTML + "</main>");
+idx = idx.replace(/<footer>[\s\S]*?<\/footer>/, footer(""));
 fs.writeFileSync("index.html", idx);
 
 const urls = [SITE, SITE + "types/", ...codes.map(c => `${SITE}types/${c.toLowerCase()}.html`)];
